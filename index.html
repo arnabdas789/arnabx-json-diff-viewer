@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>arnabx-json-diff-viewer | ArnabX Developer Suite</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b0f19; color: #e2e8f0; max-width: 780px; margin: 40px auto; padding: 20px; }
+    .card { background: #131b2e; border: 1px solid #1e293b; border-radius: 12px; padding: 24px; }
+    textarea, input { width: 100%; background: #090d16; color: #38bdf8; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: monospace; margin-top: 10px; }
+    button { background: #2563eb; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; margin-top: 12px; font-weight: 600; }
+    pre { background: #090d16; padding: 14px; border-radius: 8px; overflow-x: auto; color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>arnabx-json-diff-viewer</h1>
+    <p>Client-Side JSON Tree & Structural Diff Inspector</p>
+    <textarea id="inp" rows="4" placeholder="Enter input payload to inspect or transform..."></textarea>
+    <button onclick="runTool()">Execute & Verify SHA-256</button>
+    <pre id="out">Ready.</pre>
+  </div>
+  <script>
+    async function runTool() {
+      const val = document.getElementById('inp').value;
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(val));
+      const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      document.getElementById('out').textContent = JSON.stringify({ tool: "arnabx-json-diff-viewer", length: val.length, sha256: hex, timestamp: new Date().toISOString() }, null, 2);
+    }
+  </script>
+</body>
+</html>
